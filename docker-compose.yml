@@ -11,22 +11,20 @@ services:
       - oqtane_ini:/app/ini
       - oqtane_content:/app/Content
     post_start:
-      - command: /bin/sh -c "chown -R app:app /app/Data && chmod -R 755 /app/Data && chown -R app:app /app/ini && chmod -R 755 /app/ini && chown -R app:app /app/Content && chmod -R 755 /app/Content && cp -n /app/appsettings.json /app/ini"
+      - command: /bin/sh -c "chown -R app:app /app/Data && chmod -R 755 /app/Data && chown -R app:app /app/ini && chmod -R 755 /app/ini && chown -R app:app /app/Content && chmod -R 755 /app/Content && cp -n /app/appsettings.empty.json /app/ini/appsettings.override.json"
         # && exec su app -c 'dotnet /app/Oqtane.Server.dll'
         user: root
         privileged: true
   
   sqldata:
-    image: mcr.microsoft.com/mssql/server:2022-latest 
-    environment:
-      - "SA_PASSWORD=DbAdmin-123456"
-      - "ACCEPT_EULA=Y"
+    image: postgres:latest
+    container_name: postgres
+    restart: unless-stopped
     networks:
       - octane-net
     volumes:
-      - oqtane_db:/var/opt/mssql
-    ports:
-      - "1533:1433"
+      - oqtane_db:/var/lib/postgresql
+
 volumes:
   oqtane_db:
   oqtane_ini:

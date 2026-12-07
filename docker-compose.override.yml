@@ -7,9 +7,16 @@ services:
       - "OQTANE_APPSETTINGS_PATH=/app/ini"
       - "INSTALLATION__USEHTTPSREDIRECTION=false"
     ports:
-      - "8080:8080"      
+      - "8080:8080"
     volumes:
       - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
       - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
       - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
       - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
+  sqldata:
+    environment:
+      - POSTGRES_DB=oqtane
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=OqtaneDbPw*!
+    ports:
+      - "5433:5432"
