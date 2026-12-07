@@ -42,5 +42,5 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 RUN rm "/app/appsettings.json"
-RUN mv "/app/appsettings.empty.json" "/app/appsettings.json"
+RUN mv "/app/appsettings.empty.json" "/app/ini/appsettings.override.json"
 ENTRYPOINT ["dotnet", "Oqtane.Server.dll"]
