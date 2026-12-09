@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Name.Text" xml:space="preserve">
-    <value>Név:</value>
+    <value>Név: </value>
   </data>
   <data name="NoParent" xml:space="preserve">
     <value>Nincs szülő</value>
@@ -148,7 +148,7 @@
     <value>Írja be a mappa nevét</value>
   </data>
   <data name="Parent.Text" xml:space="preserve">
-    <value>Szülő:</value>
+    <value>Szülő: </value>
   </data>
   <data name="Permissions.Heading" xml:space="preserve">
     <value>Engedélyek</value>
@@ -201,12 +201,6 @@
   <data name="CacheControl.HelpText" xml:space="preserve">
     <value>Opcionálisan adjon meg egy Cache-Control direktívát ehhez a mappához. Például a „public, max-age=60” azt jelzi, hogy a mappában lévő fájlokat 60 másodpercig gyorsítótárban kell tárolni. Kérjük, vegye figyelembe, hogy ha a gyorsítótárazás engedélyezve van, a fájlok módosításai nem jelennek meg azonnal a felhasználói felületen.</value>
   </data>
-  <data name="AddNewConfig" xml:space="preserve">
-    <value>Új konfiguráció felvétele</value>
-  </data>
-  <data name="EditConfig" xml:space="preserve">
-    <value>Beállítás módosítása</value>
-  </data>
   <data name="Path.Text" xml:space="preserve">
     <value>Útvonal:</value>
   </data>
@@ -215,5 +209,17 @@
   </data>
   <data name="UpdateSubfolders.Text" xml:space="preserve">
     <value>Frissíti az almappákat?</value>
+  </data>
+  <data name="UpdateSubfolders.HelpText" xml:space="preserve">
+    <value>Adja meg, hogy a mappában végrehajtott engedélymódosítások átkerüljenek-e az almappákba</value>
+  </data>
+  <data name="StorageProvider.Text" xml:space="preserve">
+    <value>Tároló szolgáltató:</value>
+  </data>
+  <data name="StorageProvider.HelpText" xml:space="preserve">
+    <value>Válassza ki a mappa tárolási szolgáltatóját</value>
+  </data>
+  <data name="Message.StorageProvider.Changed" xml:space="preserve">
+    <value>Kérjük, vegye figyelembe, hogy ha módosítja a tárhelyszolgáltatót, a mappában lévő összes fájlt manuálisan át kell költöztetni. Óvatosan járjon el.</value>
   </data>
 </root>

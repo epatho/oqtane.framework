@@ -172,6 +172,12 @@
     <value>A megadott felhasználónév nem felel meg a rendszerkövetelménynek, csak betűket vagy számjegyeket tartalmazhat, üres helyek nélkül.</value>
   </data>
   <data name="Message.Email.Invalid" xml:space="preserve">
-    <value>Az Email szolgáltató nem megfelelő.</value>
+    <value>Az Email szolgáltató nem megfelelő</value>
+  </data>
+  <data name="CultureCode.HelpText" xml:space="preserve">
+    <value>A felhasználó által preferált nyelv. Vegye figyelembe, hogy csak az ezen az oldalon támogatott nyelvek közül választhat.</value>
+  </data>
+  <data name="Message.User.Exists" xml:space="preserve">
+    <value>Felhasználó már létezik a webhelyen</value>
   </data>
 </root>

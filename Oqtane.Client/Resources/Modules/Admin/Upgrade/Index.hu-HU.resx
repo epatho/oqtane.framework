@@ -156,4 +156,10 @@
   <data name="Backup.HelpText" xml:space="preserve">
     <value>Adja meg, hogy kíván-e biztonsági másolatot készíteni a fájlokról a frissítési folyamat során. Ennek az opciónak a letiltása csökkenti a frissítéshez szükséges időt.</value>
   </data>
+  <data name="Version.Text" xml:space="preserve">
+    <value>Verzió:</value>
+  </data>
+  <data name="Version.HelpText" xml:space="preserve">
+    <value>Válassza ki a keretrendszer frissítési verzióját</value>
+  </data>
 </root>
