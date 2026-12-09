@@ -41,6 +41,6 @@ RUN dotnet publish "./Oqtane.Server.csproj" -c $BUILD_CONFIGURATION -o /app/publ
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-RUN rm "/app/appsettings.json"
-RUN mv "/app/appsettings.empty.json" "/app/ini/appsettings.override.json"
+# RUN rm "/app/appsettings.json"
+# RUN mv "/app/appsettings.empty.json" "/app/ini/appsettings.override.json"
 ENTRYPOINT ["dotnet", "Oqtane.Server.dll"]
