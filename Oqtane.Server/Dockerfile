@@ -1,7 +1,7 @@
 # See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
 # This stage is used when running from VS in fast mode (Default for Debug configuration)
-FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS base
 # user and group id for the app user, can be set via the .env file or as parameter in docker build
 # default is 1000 which is the default user id for the first user on a Linux system
 USER $APP_UID
@@ -13,7 +13,7 @@ EXPOSE 8080
 RUN echo "user: $APP_UID"
 
 # This stage is used to build the service project
-FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 ARG BUILD_CONFIGURATION=Release
 RUN echo "BUILD_CONFIGURATION: $BUILD_CONFIGURATION"
 # Runtime Identifier, for details see https://learn.microsoft.com/en-us/dotnet/core/rid-catalog#known-rids
