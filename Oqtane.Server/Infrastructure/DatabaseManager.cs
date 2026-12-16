@@ -317,8 +317,12 @@ namespace Oqtane.Infrastructure
                         using (var masterDbContext = new MasterDBContext(new DbContextOptions<MasterDBContext>(), null, _config))
                         {
                             AddEFMigrationsHistory(sql, install.ConnectionString, install.DatabaseType, "", true);
+                            // set command timeout to 2 minutes for migrations (default is 30 seconds for most providers)
+                            masterDbContext.Database.SetCommandTimeout(120);
                             // push latest model into database
                             masterDbContext.Database.Migrate();
+                            // reset command timeout to default
+                            masterDbContext.Database.SetCommandTimeout(null);
                             result.Success = true;
                         }
                     }
@@ -426,8 +430,12 @@ namespace Oqtane.Infrastructure
                                 using (var tenantDbContext = new TenantDBContext(new DbContextOptions<TenantDBContext>(), DBContextDependencies))
                                 {
                                     AddEFMigrationsHistory(sql, connectionString, tenant.DBType, tenant.Version, false);
+                                    // set command timeout to 2 minutes for migrations (default is 30 seconds for most providers)
+                                    tenantDbContext.Database.SetCommandTimeout(120);
                                     // push latest model into database
                                     tenantDbContext.Database.Migrate();
+                                    // reset command timeout to default
+                                    tenantDbContext.Database.SetCommandTimeout(null);
                                 }
                             }
                             else
@@ -663,9 +671,6 @@ namespace Oqtane.Infrastructure
                                 {
                                     alias.SiteId = site.SiteId;
                                     aliases.UpdateAlias(alias);
-                                    // PEX 2026.07.23
-                                    // update the alias in the result so that the installer can display the correct alias for the newly created site
-                                    result.Alias = alias;
                                 }
                             }
 
@@ -729,10 +734,6 @@ namespace Oqtane.Infrastructure
                                     site.Version = version;
                                     sites.UpdateSite(site);
                                 }
-
-                                // PEX 2026.07.23
-                                // update the alias in the result so that the installer can display the correct alias for the newly created site
-                                result.Alias = alias;
                             }
                         }
                     }
